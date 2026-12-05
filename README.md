@@ -42,14 +42,14 @@ The level of detail runs entirely on the headset, frame by frame, while the scen
 
 ## What large splat scenes cost on the headset
 
-Splat count is a poor guide to what a frame costs on a standalone headset. I measured GPU time per frame on the headset on nine public scenes, with the predictions and the scorer fixed and hashed before any data came in and the scorer run once. A merged level-of-detail cut cost more than a random subset with three times as many splats, and a cost predictor fitted on the other scenes predicted each left-out scene better than a predictor based on splat count. An earlier test on four public scenes showed no advantage over a splat-count cap, and one pre-registered prediction failed. Both are reported below.
+Splat count is a poor guide to what a frame costs on a standalone headset. I measured GPU time per frame on the headset on nine public scenes, with the predictions and the scorer fixed and hashed before any data came in and the scorer run once. A level-of-detail cut cost more than a random subset with three times as many splats, and a cost predictor fitted on the other scenes predicted each left-out scene better than a predictor based on splat count. An earlier test on four public scenes showed no advantage over a splat-count cap, and one pre-registered prediction failed. Both are reported below.
 
 | What I measured | Result | Interval or bound | Scenes | How |
 |---|---|---|---|---|
-| GPU time of a merged level-of-detail cut against a random subset with three times as many splats, at a fine level of detail | About 1.57 times (mean log ratio 0.452) | 95 % interval 0.235 to 0.669 (log ratio) | 9 public scenes. The cut cost more in 9 of 9 | Pre-registered, scored once |
-| Log error of a cost predictor fitted on the other scenes, against a predictor based on splat count, on each left-out scene | Lower by 0.344 | 95 % interval 0.269 to 0.418 | 9 of 9 inside the tolerance set in advance (no scene worse by more than 0.05) | Pre-registered, scored once |
+| GPU time of a level-of-detail cut against a random subset with three times as many splats, at a fine level of detail | About 1.57 times (mean log ratio 0.452) | 95 % interval 0.235 to 0.669 (log ratio) | 9 public scenes. The cut cost more in 9 of 9 | Pre-registered, scored once |
+| Log error of a cost predictor fitted on the other scenes, against a predictor based on splat count, on each left-out scene | Lower by 0.344 | 95 % interval 0.269 to 0.418 | 9 public scenes. Lower in 9 of 9, the smallest by 0.25 (tolerance set in advance: no scene worse by more than 0.05) | Pre-registered, scored once |
 | The same comparison across detail levels | Lower by 0.287 | One-sided 95 % lower bound 0.217 | Same study | Pre-registered, scored once |
-| How GPU time grows with splat count, with one constant per scene | Less than in proportion: mean exponent 0.500 | One-sided upper bound 0.612 | Same study | Description only, no cause claimed |
+| How GPU time grows with splat count within a scene | Less than in proportion: mean exponent 0.500, so twice the splats cost about 41 % more GPU time on average | One-sided upper bound 0.612 | Same study | Description only, no cause claimed |
 | Earlier test: predicted against measured GPU time, predictor fixed before the data | About 15 % too high (pooled mean log residual -0.161) | 95 % interval -0.201 to -0.113 | 4 public scenes, 90 Hz only | Inside the bar of ±0.186 set in advance, at the point estimate. One sensitivity check failed |
 | Earlier test: missed frames under the cost budget | 0 of 45,718 | | 4 public scenes | A count cap set at equal predicted risk also missed none, so this test shows no advantage over count caps |
 
@@ -61,11 +61,7 @@ Everything was measured on a standalone headset (visionOS 27.2.1 during the main
 
 ### An earlier probe on my own captures
 
-Before the nine-scene study, a probe on 18 pairs from three scenes I captured with TUM-XR found merged level-of-detail cuts costing 2.24 to 10.55 times the GPU time of random leaf subsets with the same splat count in view, with the predictions hashed before the data. It ran on my own captures and its random arm thins the scene, so it supports cost comparisons only. The nine-scene study then tested the question pre-registered on public scenes.
-
-### Next
-
-A second study on the headset measures frame time and image quality together on public scenes. After it, a benchmark on replayed head paths compares my level-of-detail selection with five baselines, among them count caps calibrated per scene and the strongest cost model in the literature, scored on late frames and image error, and I claim a gain only if it beats all five.
+Before the nine-scene study, a probe on 18 pairs from three scenes I captured with TUM-XR found level-of-detail cuts costing 2.24 to 10.55 times the GPU time of random subsets with the same splat count in view, with the predictions hashed before the data. It ran on my own captures and its random arm thins the scene, so it supports cost comparisons only. The nine-scene study then tested the question pre-registered on public scenes.
 
 The raw measurements and the code are not public.
 
