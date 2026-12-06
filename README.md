@@ -36,7 +36,7 @@ The level of detail runs entirely on the headset, frame by frame, while the scen
 
 | Leukerbad | Technical University of Munich |
 |---|---|
-| ![The Leukerbad scene on a standalone headset. A facade gets sharper as the finer detail comes in](media/lod-leukerbad.gif) | [![The TUM scene on a standalone headset, sharp in the middle of the view and coarser towards the edges](media/lod-tum.gif)](https://majewski.studio/assets/work/lod-tum.mp4) |
+| ![The Leukerbad scene on a standalone headset. A facade gets sharper as the finer detail comes in](media/lod-leukerbad.webp) | [![The TUM scene on a standalone headset, sharp in the middle of the view and coarser towards the edges](media/lod-tum.webp)](https://majewski.studio/assets/work/lod-tum.mp4) |
 
 *Recorded on the headset. In Leukerbad the facade gets sharper as the finer detail comes in. At TUM the middle of the view is sharp and the scene gets coarser towards the edges.*
 
@@ -69,13 +69,16 @@ The raw measurements and the code are not public.
 
 The Bismarck Tower scene combines scans on the ground with a drone flight that circles the tower and climbs.
 
-![The drone's live view on its controller while it circles the Bismarck Tower and climbs](media/drone-orbit.gif)
-
-*The drone's live view on the controller, played twice as fast.*
+<p align="center">
+  <img src="media/drone-orbit.webp" width="360" alt="The drone's live view on its controller while it circles the Bismarck Tower and climbs">
+</p>
+<p align="center"><em>The drone's live view on the controller, played twice as fast.</em></p>
 
 The flight over Leukerbad comes from [the TUM-XR video about the trip](https://drive.google.com/file/d/1k1klMZtWuolstWEeyUK1F0nhiU4wjV52/view), which I edited end to end.
 
-[![A flight over the Gaussian splat model of Leukerbad](media/leukerbad-twin.gif)](https://majewski.studio/assets/work/leukerbad-twin.mp4)
+<p align="center">
+  <a href="https://majewski.studio/assets/work/leukerbad-twin.mp4"><img src="media/leukerbad-twin.webp" width="640" alt="A flight over the Gaussian splat model of Leukerbad"></a>
+</p>
 
 ## Research context
 
